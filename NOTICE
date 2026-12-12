@@ -1,0 +1,76 @@
+i-See-through
+Copyright 2026 The Castor-3D-lab Authors
+
+この配布物はコード、文書、作例を収録する。コードは Apache-2.0。4 つの ONNX 重みは別管理。
+重みは See-through の重みから作った派生で、Open RAIL++-M（と LayerDiff 3D 由来の
+Open RAIL-M）の条件を引き継ぐ。私たち自身の寄与は Apache-2.0 で提供するが、
+重みの利用は上流の条件にも従う。
+
+==============================================================================
+上流のモデルと著作権
+==============================================================================
+
+* See-through: Single-image Layer Decomposition for Anime Characters
+  Jian Lin, Chengze Li, Haoyun Qin, Kwun Wang Chan, Yanghua Jin, Hanyuan Liu,
+  Stephen Chun Wang Choy, Xueting Liu. SIGGRAPH Conference Papers '26.
+  https://github.com/shitagaki-lab/see-through
+  Copyright 2026 The See-through Authors. コードは Apache-2.0。
+
+* See-through: LayerDiff 3D
+  https://huggingface.co/layerdifforg/seethroughv0.0.2_layerdiff3d
+  Copyright 2026 The See-through Authors. 重みは Apache-2.0（自らの寄与）と
+  Open RAIL++-M / Open RAIL-M（派生元）の条件。
+  派生元: Animagine XL 4.0（Cagliostro Labs, CreativeML Open RAIL++-M）、
+  Stable Diffusion XL 1.0（Stability AI, CreativeML Open RAIL++-M）、
+  LayerDiffuse（Lvmin Zhang / lllyasviel, CreativeML Open RAIL-M）、
+  SDXL-VAE-FP16-Fix（madebyollin, MIT）。
+
+* See-through: Marigold Depth
+  https://huggingface.co/layerdifforg/seethroughv0.0.1_marigold
+  Copyright 2026 The See-through Authors. 重みは Apache-2.0（自らの寄与）と
+  Open RAIL++-M（派生元）の条件。
+  派生元: Marigold Depth v1.1（PRS, ETH Zürich, Open RAIL++-M）、
+  Stable Diffusion 2（Stability AI, CreativeML Open RAIL++-M）。
+
+* Refiner のコードと初期重み: Castor-3D-lab-igpu-proto（Neon）。
+  2026-12-11 に写した。元のフォルダに別のライセンス表示は無かった。
+
+==============================================================================
+条件の要点
+==============================================================================
+
+Open RAIL++-M の "Derivatives of the Model" は、重み・パラメータ・活性・出力の
+パターンを移して作ったモデルを含み、教師出力を使った蒸留も明示的に含む。
+i-See-through の体・頭・深度は See-through の出力から蒸留し、補完も See-through の
+教師出力で学習しているので、すべて Derivative に当たる。
+
+したがって:
+
+1. このモデルと派生を配布する、またはサービスとして公開するときは、
+   Open RAIL++-M の利用制限（Attachment A）を利用契約に強制可能な条項として入れ、
+   利用者にその制限の対象であることを知らせる。
+2. ライセンスの写しと、この NOTICE の帰属表示を一緒に配る。
+3. 変更したファイルには変更したことを明記する。
+4. 利用制限は商用での利用にも適用される。医療・法務・差別・未成年者への危害などの
+   用途は禁止される。正文は third_party/ の LICENSE を読む。
+
+私たちの変更: See-through の出力から軽量な生徒を蒸留し、Refiner の隠れた所の色を
+学習し直し、部位深度モデルを足して、4 つの ONNX と CPU 用の CLI にまとめた。
+
+==============================================================================
+同梱のライセンス
+==============================================================================
+
+LICENSE                                          Apache-2.0（このコード）
+third_party/see-through-code-LICENSE.txt         See-through のコード（Apache-2.0）
+third_party/see-through-layerdiff3d-LICENSE.txt  重みの条件（Open RAIL++-M ほか）
+third_party/see-through-layerdiff3d-NOTICE.txt   上流の帰属表示
+third_party/see-through-marigold-LICENSE.txt     重みの条件（Open RAIL++-M）
+third_party/see-through-marigold-NOTICE.txt      上流の帰属表示
+
+
+i-See-through への変更
+旧ラボ版から CLI、推論、出力、検証を独立させた。モデルの検証、深度の出力、
+PSD の範囲、インストール後の動作を修正した。原著者の表示と上流の文書は保持している。
+Iris はこのリポジトリ用に作成したオリジナルイラスト。PNG は SVG から書き出し、
+GIF と比較画像にはそのイラストと推論結果を使用した。

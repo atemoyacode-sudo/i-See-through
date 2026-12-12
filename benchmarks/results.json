@@ -1,0 +1,80 @@
+{
+  "version": "0.1.0",
+  "machine": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu": "Apple M5",
+    "model": "Mac17,2",
+    "ram_gb": 34.4,
+    "swap_before": "total = 7680.00M  used = 6309.12M  free = 1370.88M  (encrypted)",
+    "python": "3.11.15",
+    "numpy": "2.4.6",
+    "pillow": "13.0.0",
+    "swap_after": "total = 7680.00M  used = 6309.12M  free = 1370.88M  (encrypted)"
+  },
+  "onnxruntime": "1.31.0",
+  "weights": {
+    "body": {
+      "sha256": "6b6c7c205e12a96a1f5e37daf88420f25ec79ee1db105302bf1afd758aa45dde",
+      "bytes": 72939378,
+      "matches_manifest": true
+    },
+    "head": {
+      "sha256": "bc02f7d2f9c4d23ff9963aec390febc75a246a7cae7f34008fa46f97f9fa522f",
+      "bytes": 44463607,
+      "matches_manifest": true
+    },
+    "refiner": {
+      "sha256": "f2fb9c1791ded63cf248fab59f8c43a5fe9bd284a582ae215c7386a847c3253a",
+      "bytes": 1551778,
+      "matches_manifest": true
+    },
+    "depth": {
+      "sha256": "1ff45dca34990945220384785b6f53797a62295416f5f6ada9b738bb3341bb3a",
+      "bytes": 72759795,
+      "matches_manifest": true
+    }
+  },
+  "total_bytes": 191714558,
+  "runs": 3,
+  "threads": 4,
+  "inputs": {
+    "015": {
+      "canvas": [
+        320,
+        1024
+      ],
+      "inference_s_median": 2.733,
+      "inference_s_all": [
+        2.898,
+        2.722,
+        2.733
+      ],
+      "body_ms": 70.9,
+      "head_ms": 27.6,
+      "refiner_ms": 2464.3,
+      "depth_ms": 93.7,
+      "refiner_tiles": 56,
+      "write_psd_zip_s": 0.427
+    },
+    "019": {
+      "canvas": [
+        704,
+        1024
+      ],
+      "inference_s_median": 3.08,
+      "inference_s_all": [
+        3.139,
+        3.08,
+        3.04
+      ],
+      "body_ms": 67.0,
+      "head_ms": 28.1,
+      "refiner_ms": 2693.9,
+      "depth_ms": 96.5,
+      "refiner_tiles": 56,
+      "write_psd_zip_s": 0.563
+    }
+  },
+  "peak_rss_gb": 4.26
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "i-seethrough"
+version = "0.1.0"
+description = "Local illustration layer separation and depth estimation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26,<3",
+    "Pillow>=10,<14",
+    "onnxruntime>=1.20,<2",
+    "psd-tools>=1.14.2,<2",
+]
+
+[project.scripts]
+i-seethrough = "i_seethrough.cli:main"
+
+[tool.setuptools.package-data]
+i_seethrough = ["MANIFEST.json"]

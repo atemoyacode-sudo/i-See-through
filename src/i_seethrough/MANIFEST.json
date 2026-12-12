@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "name": "i-See-through",
+  "version": "0.1.0",
+  "created": "2026-12-12",
+  "runtime": {
+    "provider": "CPUExecutionProvider",
+    "precision": "fp32",
+    "onnx_runtime": ">=1.20,<2"
+  },
+  "total_bytes": 191714558,
+  "models": [
+    {
+      "role": "body",
+      "file": "i-seethrough-body-v4b_aug_wd.onnx",
+      "alias": "body.onnx",
+      "sha256": "6b6c7c205e12a96a1f5e37daf88420f25ec79ee1db105302bf1afd758aa45dde",
+      "bytes": 72939378,
+      "version": "v4b_aug_wd (best epoch 30, val wIoU 0.6711)",
+      "trained": "2026-12-11",
+      "input": "1x4x384x192",
+      "output": "1x13x4x384x192",
+      "provenance": "See-through の教師出力（LayerDiff 3D + Marigold 深度、ST_RECT=1、10 steps、頭 512px）から蒸留した CoarsePartDecomposer（18.22M パラメータ）。教師: layerdifforg/seethroughv0.0.2_layerdiff3d@4477e6ce529bc6a141732e1a55a4932176db3b89 と layerdifforg/seethroughv0.0.1_marigold@4f4ffc46050b6feb764b628859968a26e76e6b6a。",
+      "license": "See NOTICE and MODEL_CARD.md"
+    },
+    {
+      "role": "head",
+      "file": "i-seethrough-head-v4b_aug_wd.onnx",
+      "alias": "head.onnx",
+      "sha256": "bc02f7d2f9c4d23ff9963aec390febc75a246a7cae7f34008fa46f97f9fa522f",
+      "bytes": 44463607,
+      "version": "v4b_aug_wd (strong aug, wd 0.05, 40 epochs)",
+      "trained": "2026-12-10",
+      "input": "1x4x192x192",
+      "output": "1x11x4x192x192",
+      "provenance": "同じ See-through の教師出力から蒸留した頭の CoarsePartDecomposer（11.10M パラメータ）。教師の版は body と同じ。",
+      "license": "See NOTICE and MODEL_CARD.md"
+    },
+    {
+      "role": "refiner",
+      "file": "i-seethrough-refiner-r2-colour.onnx",
+      "alias": "refiner.onnx",
+      "sha256": "f2fb9c1791ded63cf248fab59f8c43a5fe9bd284a582ae215c7386a847c3253a",
+      "bytes": 1551778,
+      "version": "r2 colour (3,901 steps)",
+      "trained": "2026-12-11",
+      "input": "1x12x256x256",
+      "output": "1x4x256x256",
+      "provenance": "GuidedSpatialRefinerNet（約 0.25M パラメータ）。形は凍結した元の Refiner（Castor-3D-lab-igpu-proto / Neon 由来）の alpha に L1 で保ち、隠れた所の色だけを See-through の教師 2,207 枚で学習し直したもの。",
+      "license": "See NOTICE and MODEL_CARD.md"
+    },
+    {
+      "role": "depth",
+      "file": "i-seethrough-depth-d1.onnx",
+      "alias": "depth.onnx",
+      "sha256": "1ff45dca34990945220384785b6f53797a62295416f5f6ada9b738bb3341bb3a",
+      "bytes": 72759795,
+      "version": "d1 (4,222 steps)",
+      "trained": "2026-12-12",
+      "input": "1x28x384x192",
+      "output": "1x23x384x192",
+      "provenance": "See-through の Marigold 深度（長辺 512、2 steps）を教師に、体の生徒の骨組みへ蒸留した部位深度モデル（18.17M パラメータ）。",
+      "license": "See NOTICE and MODEL_CARD.md"
+    }
+  ]
+}

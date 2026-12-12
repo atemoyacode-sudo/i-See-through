@@ -1,0 +1,71 @@
+# i-See-through
+
+**Separate a single character illustration into editable layers and relative depth maps.**
+
+[Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [日本語](docs/README.ja.md)
+
+![Iris separates into front hair, clothing, face with back hair, and facial features, then comes back together](examples/separation.gif)
+
+*The original stays in the center. The four groups around it contain all 16 visible layers predicted for Iris. [Animation script](examples/animate.py)*
+
+i-See-through is an independent CPU implementation inspired by [See-through](https://github.com/shitagaki-lab/see-through). Four ONNX models totaling **191.7 MB** predict body and facial layers, refine colors in occluded regions, and estimate relative depth. Inference runs locally with ONNX Runtime.
+
+## Quick start
+
+Use Python 3.11 or later. We tested Python 3.12 on an Apple M5. You need the [four model files](#models) separately to run inference. This repository includes the code, example art and checksums. The model weights have not been published.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install .
+i-seethrough --models-dir models --check-models
+i-seethrough examples/iris.png --models-dir models -o out/iris
+```
+
+Use a **new output directory** for each run. The CLI also accepts standard input via `-` and runs as `python -m i_seethrough`. For best results, use a single front-facing illustrated character on a transparent background. Supply a still image of at most 20 million pixels.
+
+## Models
+
+Place these files in `models/` or set `I_SEETHROUGH_MODELS`. The CLI checks SHA-256 against the packaged [manifest](src/i_seethrough/MANIFEST.json) before loading a session. Both the short names and the versioned filenames in the manifest work.
+
+| File | Stage | Size |
+| --- | --- | ---: |
+| `body.onnx` | Body layers and head region | 72.9 MB |
+| `head.onnx` | Facial features | 44.5 MB |
+| `refiner.onnx` | Refine color and alpha in overlapping tiles | 1.6 MB |
+| `depth.onnx` | Relative depth per part | 72.8 MB |
+
+To run just the two part predictors, add `--no-refiner --no-depth`. Use `--threads N` to control CPU parallelism, or `--help` for all options.
+
+## Outputs
+
+![Input, reconstructed layers, predicted parts and a colorized relative depth map](examples/result.jpg)
+
+| File | Contents |
+| --- | --- |
+| `layers.psd` | Named layers in fixed stacking order and a hidden source reference |
+| `layers.zip` | RGBA layers, raw and smoothed depth maps, the source canvas, composite and JSON manifest |
+| `input/` | Individual PNG files on a shared canvas |
+| `layers.json` | Order, visibility, bounds and map filenames |
+| `composite.png` and `thumb.jpg` | Visible layers stacked together and a small preview |
+| `run.json` | Model hashes, timings, canvas size and part counts |
+
+The model canvas is cropped and padded to a 1024-pixel long edge. Depth ranges from 0 (near) to 255 (far) and is relative within the image. See the [format notes](docs/output-format.md).
+
+The model may confuse parts or leave traces of hair or clothing in occluded areas. Check the output before rigging, especially for complex poses, unusual accessories or non-human subjects.
+
+## Verification
+
+```sh
+python checks/verify_outputs.py out/iris
+python -m unittest discover -s tests -v
+python examples/animate.py out/iris/layers.zip out/iris.gif
+```
+
+The checker reopens both exports and compares layer order, visibility, coordinates, color and alpha values. The animation script uses the groups chosen for the Iris example. Two tests require local weights and skip when those files are unavailable.
+
+## Acknowledgements and terms
+
+The student models were trained using outputs from [See-through: Single-image Layer Decomposition for Anime Characters](https://doi.org/10.1145/3799902.3811209) by Lin et al. The teacher models include [LayerDiff 3D](https://huggingface.co/layerdifforg/seethroughv0.0.2_layerdiff3d) and [Marigold Depth](https://huggingface.co/layerdifforg/seethroughv0.0.1_marigold).
+
+The code is licensed under [Apache 2.0](LICENSE). See the [model card](MODEL_CARD.md), [NOTICE](NOTICE) and [upstream terms](third_party/) for model provenance and separate weight conditions.
