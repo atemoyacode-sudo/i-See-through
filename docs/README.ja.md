@@ -2,7 +2,7 @@
 
 人物イラスト1枚を、編集できるPSDと部位ごとの深度画像に分けます。4つのONNXモデルをCPUで実行します。
 
-**[モデル4点をまとめてダウンロード（ZIP・191.8 MB）](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)**
+**[モデル4点をまとめてダウンロード（ZIP・191.8 MB）](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)** · [学習方法](../training/README.ja.md)
 
 ![イラストから分割した19枚の表示レイヤーを6組にまとめたアニメーション](../examples/violet.gif)
 
@@ -66,6 +66,10 @@ i-seethrough --models-dir models --check-models
 ```
 
 モデルの場所は `--models-dir` または環境変数 `I_SEETHROUGH_MODELS` で変更できます。補完と深度が不要なときは `--no-refiner --no-depth` を指定します。
+
+## 学習方法
+
+[学習ガイド](../training/README.ja.md)では、教師出力の準備から、体・頭・補完・深度の4モデルの学習、ONNXへの書き出しまでを説明しています。配布モデルをダウンロードせずに、[合成データで一連の処理を試せます](../training/README.ja.md#動作確認)。元の学習データと補完モデルの初期重みは含まれません。
 
 ## ライセンス
 

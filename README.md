@@ -2,7 +2,7 @@
 
 **Separate a single character illustration into editable layers and relative depth maps.**
 
-**[Download models · ZIP · 191.8 MB](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)** · [Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [日本語](docs/README.ja.md)
+**[Download models · ZIP · 191.8 MB](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)** · [Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [Training](training/README.md) · [日本語](docs/README.ja.md)
 
 ![A single illustration opens into six groups of hair, facial features, clothing and footwear](examples/violet.gif)
 
@@ -80,6 +80,10 @@ We removed the background separately before running the CLI. The example produce
 The model canvas is cropped and padded to a 1024-pixel long edge. Depth ranges from 0 (near) to 255 (far) and is relative within the image. See the [format notes](docs/output-format.md).
 
 The model may confuse parts or leave traces of hair or clothing in occluded areas. Check the output before rigging, especially for complex poses, unusual accessories or non-human subjects.
+
+## Training
+
+The [training guide](training/README.md) covers preparing teacher outputs, training the body, head, refiner and depth models, and exporting them to ONNX. You can [test the full pipeline on synthetic data](training/README.md#try-it-without-a-dataset) without downloading any weights. The original training data and initial refiner checkpoint are excluded.
 
 ## Verification
 
