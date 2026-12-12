@@ -1,6 +1,13 @@
 i-See-through
 Copyright 2026 The Castor-3D-lab Authors
 
+The code in this directory (src/i_seethrough/) is licensed under the Apache License,
+Version 2.0, reproduced in LICENSE. The ONNX model weights are derivatives of the
+See-through model weights and are subject to the Open RAIL++-M (and Open
+RAIL-M) conditions described in NOTICE and MODEL_CARD.md; our own contributions
+to them are offered under Apache-2.0 as well. The full upstream terms are in
+third_party/.
+
 この配布物はコード、文書、作例を収録する。コードは Apache-2.0。4 つの ONNX 重みは別管理。
 重みは See-through の重みから作った派生で、Open RAIL++-M（と LayerDiff 3D 由来の
 Open RAIL-M）の条件を引き継ぐ。私たち自身の寄与は Apache-2.0 で提供するが、
@@ -73,4 +80,7 @@ i-See-through への変更
 旧ラボ版から CLI、推論、出力、検証を独立させた。モデルの検証、深度の出力、
 PSD の範囲、インストール後の動作を修正した。原著者の表示と上流の文書は保持している。
 Iris はこのリポジトリ用に作成したオリジナルイラスト。PNG は SVG から書き出し、
-GIF と比較画像にはそのイラストと推論結果を使用した。
+旧作例の GIF と比較画像にはそのイラストと推論結果を使用した。
+
+Violet は本プロジェクトに提供された作例イラスト。背景を除いた入力画像、合成画像、
+分割 GIF はこのイラストから作成した。コードの Apache-2.0 表示はこの作例には適用しない。

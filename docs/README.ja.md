@@ -4,9 +4,9 @@
 
 **[モデル4点をまとめてダウンロード（ZIP・191.8 MB）](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)**
 
-![Irisの16枚の表示レイヤーが4組に分かれる例](../examples/separation.gif)
+![イラストから分割した19枚の表示レイヤーを6組にまとめたアニメーション](../examples/violet.gif)
 
-中央に元絵を残し、分割結果を前髪、服、顔と後ろ髪、目や口の4組で示しています。髪の裏に元の色が残ることがあり、服と手などを誤って分ける場合もあります。
+中央が[入力画像](../examples/violet.png)です。前髪と髪飾り、上着と袖、顔と表情、スカートと装飾、後ろ髪、脚とブーツの6組に分けて表示しています。
 
 ## 実行方法
 
@@ -21,9 +21,20 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 i-seethrough --check-models
-i-seethrough examples/iris.png -o out/iris
-python checks/verify_outputs.py out/iris
+i-seethrough examples/violet.png -o out/violet
+python checks/verify_outputs.py out/violet
+python examples/animate_violet.py out/violet/layers.zip out/violet.gif
 ```
+
+最後のコマンドはこの作例専用です。日本語フォントが見つからない環境では英語のラベルを使います。`--font フォントのパス` で日本語フォントを指定できます。
+
+## 出力例
+
+| 元のイラスト | CLIへの入力 | 分割後の合成画像 |
+| :---: | :---: | :---: |
+| ![元画像](../examples/violet-original.png) | ![背景を除いた入力画像](../examples/violet.png) | ![19枚を重ねた画像](../examples/violet-composite.png) |
+
+この例では、事前に別のツールで背景を取り除きました。表示レイヤー19枚と深度画像19枚に加え、PSDには非表示の頭部と元画像が入ります。後ろ髪には顔や服の色が一部残っています。
 
 背景が透明な正面の人物画が得意です。入力は2,000万画素以内の静止画にしてください。出力先には毎回新しいフォルダを指定します。
 
@@ -47,5 +58,9 @@ i-seethrough --models-dir models --check-models
 ```
 
 モデルの場所は `--models-dir` または環境変数 `I_SEETHROUGH_MODELS` で変更できます。補完と深度が不要なときは `--no-refiner --no-depth` を指定します。
+
+## ライセンス
+
+CLIのコードは[Apache-2.0](../LICENSE)です。重みには上流のOpen RAIL++-MとOpen RAIL-Mの利用制限も適用されます。作例のイラストと派生画像の出典は[NOTICE](../NOTICE)に記載しています。
 
 [モデルカード](../MODEL_CARD.md) · [計測結果](../benchmarks/RESULTS.md) · [出力仕様](output-format.md) · [ライセンス](../LICENSE) · [帰属表示](../NOTICE)

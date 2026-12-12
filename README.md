@@ -4,9 +4,9 @@
 
 **[Download models · ZIP · 191.8 MB](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)** · [Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [日本語](docs/README.ja.md)
 
-![Iris separates into front hair, clothing, face with back hair, and facial features, then comes back together](examples/separation.gif)
+![A single illustration opens into six groups of hair, facial features, clothing and footwear](examples/violet.gif)
 
-*The original stays in the center. The four groups around it contain all 16 visible layers predicted for Iris. [Animation script](examples/animate.py)*
+*The center shows the [input illustration](examples/violet.png). The six groups around it show all 19 visible layers predicted by the CLI. [Recreate the animation](#verification)*
 
 i-See-through is an independent CPU implementation inspired by [See-through](https://github.com/shitagaki-lab/see-through). Four ONNX models totaling **191.7 MB** predict body and facial layers, refine colors in occluded regions, and estimate relative depth. Inference runs locally with ONNX Runtime.
 
@@ -23,7 +23,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 i-seethrough --models-dir models --check-models
-i-seethrough examples/iris.png --models-dir models -o out/iris
+i-seethrough examples/violet.png --models-dir models -o out/violet
 ```
 
 Use a **new output directory** for each run. The CLI also accepts standard input via `-` and runs as `python -m i_seethrough`. For best results, use a single front-facing illustrated character on a transparent background. Supply a still image of at most 20 million pixels.
@@ -54,7 +54,11 @@ To run just the two part predictors, add `--no-refiner --no-depth`. Use `--threa
 
 ## Outputs
 
-![Input, reconstructed layers, predicted parts and a colorized relative depth map](examples/result.jpg)
+| Original illustration | Transparent CLI input | Reconstructed image |
+| :---: | :---: | :---: |
+| ![Original illustration](examples/violet-original.png) | ![Input with background removed](examples/violet.png) | ![Composite of the 19 visible layers](examples/violet-composite.png) |
+
+We removed the background separately before running the CLI. The example produced 19 visible layers, a hidden coarse head, a hidden source reference and 19 depth maps. The GIF groups related parts for display. Some color from the face and clothing remains in the back hair.
 
 | File | Contents |
 | --- | --- |
@@ -72,15 +76,15 @@ The model may confuse parts or leave traces of hair or clothing in occluded area
 ## Verification
 
 ```sh
-python checks/verify_outputs.py out/iris
+python checks/verify_outputs.py out/violet
 python -m unittest discover -s tests -v
-python examples/animate.py out/iris/layers.zip out/iris.gif
+python examples/animate_violet.py out/violet/layers.zip out/violet.gif
 ```
 
-The checker reopens both exports and compares layer order, visibility, coordinates, color and alpha values. The animation script uses the groups chosen for the Iris example. Two tests require local weights and skip when those files are unavailable.
+The checker reopens both exports and compares layer order, visibility, coordinates, color and alpha values. The animation script uses the Violet layout. Labels use English when a Japanese font is unavailable. Pass `--font path/to/font.ttf` to select a Japanese font. Two tests require local weights and skip when those files are unavailable.
 
 ## Acknowledgements and terms
 
 The student models were trained using outputs from [See-through: Single-image Layer Decomposition for Anime Characters](https://doi.org/10.1145/3799902.3811209) by Lin et al. The teacher models include [LayerDiff 3D](https://huggingface.co/layerdifforg/seethroughv0.0.2_layerdiff3d) and [Marigold Depth](https://huggingface.co/layerdifforg/seethroughv0.0.1_marigold).
 
-The code is licensed under [Apache 2.0](LICENSE). See the [model card](MODEL_CARD.md), [NOTICE](NOTICE) and [upstream terms](third_party/) for model provenance and separate weight conditions.
+The CLI code is licensed under [Apache 2.0](LICENSE). The model weights also carry upstream Open RAIL++-M and Open RAIL-M use restrictions. Review the [model card](MODEL_CARD.md), [NOTICE](NOTICE) and [upstream terms](third_party/) before using or distributing them. The example illustration and its derivatives are credited separately in [NOTICE](NOTICE).
