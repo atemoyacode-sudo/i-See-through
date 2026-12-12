@@ -2,7 +2,7 @@
 
 **Separate a single character illustration into editable layers and relative depth maps.**
 
-[Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [日本語](docs/README.ja.md)
+**[Download models · ZIP · 191.8 MB](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)** · [Quick start](#quick-start) · [Models](#models) · [Outputs](#outputs) · [Benchmarks](benchmarks/RESULTS.md) · [日本語](docs/README.ja.md)
 
 ![Iris separates into front hair, clothing, face with back hair, and facial features, then comes back together](examples/separation.gif)
 
@@ -12,7 +12,11 @@ i-See-through is an independent CPU implementation inspired by [See-through](htt
 
 ## Quick start
 
-Use Python 3.11 or later. We tested Python 3.12 on an Apple M5. You need the [four model files](#models) separately to run inference. This repository includes the code, example art and checksums. The model weights have not been published.
+Use Python 3.11 or later. We tested Python 3.12 on an Apple M5.
+
+1. Sign in to Hugging Face with an account that has access to the [private model repository](https://huggingface.co/Takenoko12345678/i-See-through). GitHub access is managed separately.
+2. [Download the v0.1.0 model ZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true) and extract it. Place the included `models/` folder next to `pyproject.toml`. The result should include `models/body.onnx`. You can also [download via the CLI](#models).
+3. Run these commands from the project root.
 
 ```sh
 python3 -m venv .venv
@@ -26,14 +30,25 @@ Use a **new output directory** for each run. The CLI also accepts standard input
 
 ## Models
 
-Place these files in `models/` or set `I_SEETHROUGH_MODELS`. The CLI checks SHA-256 against the packaged [manifest](src/i_seethrough/MANIFEST.json) before loading a session. Both the short names and the versioned filenames in the manifest work.
+The [v0.1.0 bundle](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true) contains all four models, the manifest, the model card and license files. Its SHA-256 is `872933e1e3c0a66c47bf198a39e997bcc787eceec71d3fcfd09aac3bf659e364`.
+
+To download just the weights with the Hugging Face CLI, run the following from the project root. Skip the login step if already signed in.
+
+```sh
+python -m pip install huggingface_hub
+hf auth login
+hf download Takenoko12345678/i-See-through body.onnx head.onnx refiner.onnx depth.onnx --revision 8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0 --local-dir models
+i-seethrough --models-dir models --check-models
+```
+
+For individual downloads, click a filename below and save the file in `models/`. To use a different directory, set `I_SEETHROUGH_MODELS` or pass `--models-dir`. The CLI checks SHA-256 against the packaged [manifest](src/i_seethrough/MANIFEST.json) before loading a session. Both the short names and the versioned filenames in the manifest work.
 
 | File | Stage | Size |
 | --- | --- | ---: |
-| `body.onnx` | Body layers and head region | 72.9 MB |
-| `head.onnx` | Facial features | 44.5 MB |
-| `refiner.onnx` | Refine color and alpha in overlapping tiles | 1.6 MB |
-| `depth.onnx` | Relative depth per part | 72.8 MB |
+| [`body.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/body.onnx?download=true) | Body layers and head region | 72.9 MB |
+| [`head.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/head.onnx?download=true) | Facial features | 44.5 MB |
+| [`refiner.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/refiner.onnx?download=true) | Refine color and alpha in overlapping tiles | 1.6 MB |
+| [`depth.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/depth.onnx?download=true) | Relative depth per part | 72.8 MB |
 
 To run just the two part predictors, add `--no-refiner --no-depth`. Use `--threads N` to control CPU parallelism, or `--help` for all options.
 

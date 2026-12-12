@@ -2,13 +2,19 @@
 
 人物イラスト1枚を、編集できるPSDと部位ごとの深度画像に分けます。4つのONNXモデルをCPUで実行します。
 
+**[モデル4点をまとめてダウンロード（ZIP・191.8 MB）](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)**
+
 ![Irisの16枚の表示レイヤーが4組に分かれる例](../examples/separation.gif)
 
 中央に元絵を残し、分割結果を前髪、服、顔と後ろ髪、目や口の4組で示しています。髪の裏に元の色が残ることがあり、服と手などを誤って分ける場合もあります。
 
 ## 実行方法
 
-Python 3.11以降を使います。重みは未公開です。手元にある場合は `body.onnx`、`head.onnx`、`refiner.onnx`、`depth.onnx` を `models/` に置きます。
+Python 3.11以降を使います。
+
+1. [非公開のモデルページ](https://huggingface.co/Takenoko12345678/i-See-through)にアクセスできるHugging Faceアカウントでログインします。GitHubとHugging Faceのアクセス権は別です。
+2. [v0.1.0のZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)を展開し、中の `models/` を `pyproject.toml` と同じ階層に置きます。`models/body.onnx` があることを確認してください。
+3. プロジェクトのルートで以下を実行します。
 
 ```sh
 python3 -m venv .venv
@@ -24,6 +30,21 @@ python checks/verify_outputs.py out/iris
 - `layers.psd` には部位ごとのレイヤーと、非表示の元絵が入ります。
 - `layers.zip` には同じ座標の透過PNG、深度の生データ、境界をぼかした深度、合成画像、元絵、一覧が入ります。深度は手前が0、奥が255です。
 - `run.json` に画像の大きさ、部位数、段階ごとの処理時間と全体の所要時間を記録します。
+
+## モデルの個別ダウンロード
+
+[`body.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/body.onnx?download=true) · [`head.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/head.onnx?download=true) · [`refiner.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/refiner.onnx?download=true) · [`depth.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/depth.onnx?download=true)
+
+上のリンクで取得したファイルは `models/` に保存します。一括ZIPには同じ4点とモデルカード、ハッシュ一覧、ライセンス文書が入っています。ZIPのSHA-256は `872933e1e3c0a66c47bf198a39e997bcc787eceec71d3fcfd09aac3bf659e364` です。
+
+Hugging Face CLIを使う場合は、以下のコマンドで4点をまとめて取得できます。ログイン済みなら `hf auth login` は省略できます。
+
+```sh
+python -m pip install huggingface_hub
+hf auth login
+hf download Takenoko12345678/i-See-through body.onnx head.onnx refiner.onnx depth.onnx --revision 8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0 --local-dir models
+i-seethrough --models-dir models --check-models
+```
 
 モデルの場所は `--models-dir` または環境変数 `I_SEETHROUGH_MODELS` で変更できます。補完と深度が不要なときは `--no-refiner --no-depth` を指定します。
 
