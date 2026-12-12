@@ -20,9 +20,10 @@
 
 Python 3.11以降を使います。
 
-1. [非公開のモデルページ](https://huggingface.co/Takenoko12345678/i-See-through)にアクセスできるHugging Faceアカウントでログインします。GitHubとHugging Faceのアクセス権は別です。
-2. [v0.1.0のZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)を展開し、中の `models/` を `pyproject.toml` と同じ階層に置きます。`models/body.onnx` があることを確認してください。
-3. プロジェクトのルートで以下を実行します。
+[Hugging Faceのモデル](https://huggingface.co/Takenoko12345678/i-See-through)はログイン不要でダウンロードできます。
+
+1. [v0.1.0のZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true)をダウンロードして展開し、中の `models/` を `pyproject.toml` と同じ階層に置きます。`models/body.onnx` があることを確認してください。
+2. プロジェクトのルートで以下を実行します。
 
 ```sh
 python3 -m venv .venv
@@ -56,11 +57,10 @@ python examples/animate_violet.py out/violet/layers.zip out/violet.gif
 
 上のリンクで取得したファイルは `models/` に保存します。一括ZIPには同じ4点とモデルカード、ハッシュ一覧、ライセンス文書が入っています。ZIPのSHA-256は `872933e1e3c0a66c47bf198a39e997bcc787eceec71d3fcfd09aac3bf659e364` です。
 
-Hugging Face CLIを使う場合は、以下のコマンドで4点をまとめて取得できます。ログイン済みなら `hf auth login` は省略できます。
+Hugging Face CLIを使う場合は、以下のコマンドで4点をまとめて取得できます。
 
 ```sh
 python -m pip install huggingface_hub
-hf auth login
 hf download Takenoko12345678/i-See-through body.onnx head.onnx refiner.onnx depth.onnx --revision 8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0 --local-dir models
 i-seethrough --models-dir models --check-models
 ```

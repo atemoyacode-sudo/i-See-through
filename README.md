@@ -22,9 +22,10 @@ In the reconstructed images, **83.62%** of foreground pixels were within 5 level
 
 Use Python 3.11 or later. We tested Python 3.12 on an Apple M5.
 
-1. Sign in to Hugging Face with an account that has access to the [private model repository](https://huggingface.co/Takenoko12345678/i-See-through). GitHub access is managed separately.
-2. [Download the v0.1.0 model ZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true) and extract it. Place the included `models/` folder next to `pyproject.toml`. The result should include `models/body.onnx`. You can also [download via the CLI](#models).
-3. Run these commands from the project root.
+You can download the [models on Hugging Face](https://huggingface.co/Takenoko12345678/i-See-through) without an account.
+
+1. [Download the v0.1.0 model ZIP](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true) and extract it. Place the included `models/` folder next to `pyproject.toml`. The result should include `models/body.onnx`. You can also [download via the CLI](#models).
+2. Run these commands from the project root.
 
 ```sh
 python3 -m venv .venv
@@ -40,11 +41,10 @@ Use a **new output directory** for each run. The CLI also accepts standard input
 
 The [v0.1.0 bundle](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/i-See-through-models-v0.1.0.zip?download=true) contains all four models, the manifest, the model card and license files. Its SHA-256 is `872933e1e3c0a66c47bf198a39e997bcc787eceec71d3fcfd09aac3bf659e364`.
 
-To download just the weights with the Hugging Face CLI, run the following from the project root. Skip the login step if already signed in.
+To download just the weights with the Hugging Face CLI, run the following from the project root.
 
 ```sh
 python -m pip install huggingface_hub
-hf auth login
 hf download Takenoko12345678/i-See-through body.onnx head.onnx refiner.onnx depth.onnx --revision 8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0 --local-dir models
 i-seethrough --models-dir models --check-models
 ```
