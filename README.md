@@ -10,6 +10,14 @@
 
 i-See-through is an independent CPU implementation inspired by [See-through](https://github.com/shitagaki-lab/see-through). Four ONNX models totaling **191.7 MB** predict body and facial layers, refine colors in occluded regions, and estimate relative depth. Inference runs locally with ONNX Runtime.
 
+## Violet comparison
+
+On the GIF input, layer separation and depth estimation took **7.96 s** with i-See-through and **307.92 s** with See-through, including PNG writes and excluding initial model loading. We ran each once at 576 × 1024 on the same Apple M5 with 32 GiB of memory. i-See-through used four CPU threads. See-through used the original weights with a low-memory MPS configuration adapted for macOS. System swap usage rose by up to 2.08 GiB during its depth stage.
+
+![Violet benchmark showing runtime, model size, mask overlap and color agreement with the input](benchmarks/violet-comparison-color-ja.png)
+
+In the reconstructed images, **83.62%** of foreground pixels were within 5 levels of the input in every RGB channel for i-See-through, compared with **25.89%** for See-through. Exact RGB matches were 29.18% and 0.08%, respectively. We compared both images on white over 309,149 pixels with input alpha ≥ 128. i-See-through reuses visible colors from the input, so this measures color preservation in the composite. [View the measurements and settings (CSV)](benchmarks/violet-comparison-color.csv).
+
 ## Quick start
 
 Use Python 3.11 or later. We tested Python 3.12 on an Apple M5.
