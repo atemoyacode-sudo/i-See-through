@@ -51,6 +51,8 @@ python examples/animate_violet.py out/violet/layers.zip out/violet.gif
 - `layers.zip` には同じ座標の透過PNG、深度の生データ、境界をぼかした深度、合成画像、元絵、一覧が入ります。深度は手前が0、奥が255です。
 - `run.json` に画像の大きさ、部位数、段階ごとの処理時間と全体の所要時間を記録します。
 
+書き出した `layers.psd` は、オープンソースのWebGL2プレイヤー [LivLiv Player](https://github.com/livliv-dev/player)（Apache-2.0）の[ブラウザインポーター](https://livliv-dev.github.io/player/example/import.html)にドロップすると、Cubismなしでまばたき・口パク・Webカメラのフェイストラッキングまでブラウザ上で試せます。
+
 ## モデルの個別ダウンロード
 
 [`body.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/body.onnx?download=true) · [`head.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/head.onnx?download=true) · [`refiner.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/refiner.onnx?download=true) · [`depth.onnx`](https://huggingface.co/Takenoko12345678/i-See-through/resolve/8555cb3be880001cb3c8535cb02bdb3fd1c6dbb0/depth.onnx?download=true)

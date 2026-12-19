@@ -79,6 +79,8 @@ We removed the background separately before running the CLI. The example produce
 
 The model canvas is cropped and padded to a 1024-pixel long edge. Depth ranges from 0 (near) to 255 (far) and is relative within the image. See the [format notes](docs/output-format.md).
 
+To animate `layers.psd` in the browser without Cubism, you can drop it into [LivLiv Player](https://github.com/livliv-dev/player)'s [browser importer](https://livliv-dev.github.io/player/example/import.html) (Apache-2.0, WebGL2; maps the 24 See-through layer names client-side for blinking, lip sync, and webcam face tracking).
+
 The model may confuse parts or leave traces of hair or clothing in occluded areas. Check the output before rigging, especially for complex poses, unusual accessories or non-human subjects.
 
 ## Training
